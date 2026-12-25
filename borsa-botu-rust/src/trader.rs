@@ -1,6 +1,6 @@
 //! Günlük çalışma: hesabı oku → zarar-kes → gerekiyorsa cepleri yenile → hedefe göre al/sat.
 //! DİKKAT: bot, bağlı Alpaca hesabındaki TÜM pozisyonları yönetir. Python botuyla aynı hesapta kullanma.
-use crate::{alpaca::Alpaca, ayar::*, dusus, gosterge, model::Model, olaylar, secim, tablo::Tablo, temel::Temel,
+use crate::{alpaca::Alpaca, ayar::*, dusus, gosterge, haber, model::Model, olaylar, secim, tablo::Tablo, temel::Temel,
             veri::{self, gun_oku, Gun}, yahoo, yaz, yonetici::Yonetici};
 use anyhow::{bail, Context, Result};
 use chrono::{Datelike, Timelike, Utc};
@@ -70,6 +70,8 @@ pub fn sinyal(kontrol: bool) -> Result<()> {
         yahoo::hisse_guncelle(&mut f)?;
         yahoo::piyasa_guncelle()?;
         olaylar::epu_guncelle()?;
+        adim("haberler okunuyor");
+        haber::not_tut();
     }
     let (p, epu, ol, tm, yn) = (veri::piyasa_oku(&f)?, veri::epu_oku()?, olaylar::olay_listesi()?, Temel::oku()?, Yonetici::oku()?);
     let r = gosterge::rejim(&p, &epu, &ol);
@@ -173,6 +175,7 @@ pub fn calistir(emir: bool, zorla: bool) -> Result<()> {
         olaylar::epu_guncelle()?;
         adim("haberler taranıyor");
         olaylar::haber_tara(&al)?;
+        haber::not_tut();
         let (p, epu, ol, tm, yn) = (veri::piyasa_oku(&f)?, veri::epu_oku()?, olaylar::olay_listesi()?, Temel::oku()?, Yonetici::oku()?);
         let r = gosterge::rejim(&p, &epu, &ol);
 

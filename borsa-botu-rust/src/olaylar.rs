@@ -178,7 +178,7 @@ pub fn epu_guncelle() -> Result<()> {
     Ok(())
 }
 
-const HABER_KELIME: &[(&str, &[&str])] = &[
+pub const HABER_KELIME: &[(&str, &[&str])] = &[
     ("ticaret", &["tariff", "trade war", "trade deal", "export control", "embargo", "import duty"]),
     ("jeopolitik", &["invasion", "missile", "airstrike", "ceasefire", "troops", "nuclear", "war "]),
     ("para", &["rate hike", "rate cut", "fed raises", "fed cuts", "emergency rate", "fomc"]),
@@ -186,6 +186,10 @@ const HABER_KELIME: &[(&str, &[&str])] = &[
     ("seçim", &["election", "impeach", "inauguration", "electoral"]),
     ("kriz", &["bank failure", "bankruptcy", "default", "bailout", "contagion", "pandemic"]),
 ];
+/// Bu kelimelerden birini içeren haberlerin oranı (haberler küçük harfli olmalı).
+pub fn kelime_pay(h: &[String], kelime: &[&str]) -> f64 {
+    h.iter().filter(|b| kelime.iter().any(|k| b.contains(k))).count() as f64 / h.len().max(1) as f64
+}
 /// Son 24 saatin haberleri: %25'i aynı konudaysa o gün için "olay" yazılır (data/canli_olaylar.csv).
 pub fn haber_tara(a: &Alpaca) -> Result<()> {
     let h: Vec<String> = match a.haberler(None, 24, 50) {
@@ -201,7 +205,7 @@ pub fn haber_tara(a: &Alpaca) -> Result<()> {
     let bugun = veri::gun(Utc::now().date_naive());
     let ol = olay_listesi()?;
     for (tur, kelime) in HABER_KELIME {
-        let pay = h.iter().filter(|b| kelime.iter().any(|k| b.contains(k))).count() as f64 / h.len() as f64;
+        let pay = kelime_pay(&h, kelime);
         let yeni = !ol.iter().any(|o| Some(o.tur) == tur_no(tur) && o.gun >= bugun - 5);
         if pay >= 0.25 && yeni {
             yaz(&format!("  ! Haberlerden yeni olay: {tur} (%{:.0})", pay * 100.0));

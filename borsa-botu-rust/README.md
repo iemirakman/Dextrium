@@ -81,11 +81,20 @@ Getiri biraz yüksek ama risk de yüksek; riske göre endeksten iyi değil. Ayar
 ## Kullanım
 ```
 cargo run --release -- sinyal             bugünün seçimleri, hesaba bağlanmaz
+cargo run --release -- haber              haberleri yapay zekâ ile okur, sadece not tutar
 cargo run --release -- calistir           DENEME: ne yapacağını yazar, emir göndermez
 cargo run --release -- calistir --emir    sanal hesaba emir gönderir
 cargo run --release -- surekli --emir     her işlem günü New York 10:00'da çalışır
 ```
 Ayda bir Python'da `kur` ve `egit` bitince `veri-al` tekrar çalıştırılır.
+
+## Yapay zekâ ile haber okuma (deneme)
+Bot şu an haberlerde kelime sayar; haberin iyi mi kötü mü olduğunu bilmez. Denenen yöntemde bir dil modeli her haberin konusunu,
+yönünü ve önemini belirler. **Hisse seçimini ve emirleri etkilemez**, iki yöntemin sonucu yan yana kaydedilir:
+`raporlar/haber_gunluk.csv` (konu özeti), `raporlar/haber_TARIH.csv` (haber haber). Yeterince not birikince karar verilecek.
+
+`.env` ayarları: `YZ_ANAHTAR` (varsayılan Gemini, ücretsiz anahtar: Google AI Studio). Başka servis için `YZ_ADRES` ve `YZ_MODEL`;
+örneğin bilgisayardaki Ollama: `YZ_ADRES=http://localhost:11434/v1`. Modele sadece herkese açık haber başlıkları gönderilir.
 
 ## Python ile aynı mı?
 ```
@@ -102,7 +111,7 @@ Göstergeleri, puanları ve dört cebin seçimlerini aynı veride karşılaştı
 
 ## Dosyalar
 `trader.rs` günlük akış · `gosterge.rs` göstergeler · `secim.rs` trade/uzun/potansiyel seçimi · `dusus.rs` düşüşte alım ·
-`model.rs` LightGBM okuyucu · `olaylar.rs` siyasi olaylar ve haber · `temel.rs` bilanço · `yonetici.rs` Form 4 ·
+`model.rs` LightGBM okuyucu · `olaylar.rs` siyasi olaylar · `haber.rs` yapay zekâ ile haber okuma · `temel.rs` bilanço · `yonetici.rs` Form 4 ·
 `yahoo.rs` fiyat · `alpaca.rs` emir · `veri.rs` dosyalar · `ist.rs` istatistik · `ayar.rs` ayarlar (tatiller her yıl eklenmeli)
 
 Yatırım tavsiyesi değildir. Geçmiş test sonuçları geleceği garanti etmez.
