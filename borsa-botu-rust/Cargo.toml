@@ -6,10 +6,10 @@ description = "ABD hisse botu: günlük al-sat (Alpaca sanal hesap). Model eğit
 
 [dependencies]
 anyhow = "1"
-arrow-array = "56"
-arrow-cast = "56"
-arrow-schema = "56"
-parquet = { version = "56", default-features = false, features = ["arrow", "snap", "zstd"] }
+arrow-array = "60"
+arrow-cast = "60"
+arrow-schema = "60"
+parquet = { version = "60", default-features = false, features = ["arrow", "snap", "zstd"] }
 chrono = { version = "0.4", features = ["serde"] }
 chrono-tz = "0.10"
 csv = "1"
