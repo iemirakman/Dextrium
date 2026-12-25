@@ -4,6 +4,7 @@ mod alpaca;
 mod ayar;
 mod dusus;
 mod gosterge;
+mod haber;
 mod ist;
 mod model;
 mod olaylar;
@@ -70,11 +71,15 @@ fn calis() -> Result<()> {
     match a.first().map(|s| s.as_str()) {
         Some("veri-al") => veri_al(Path::new(a.get(1).context("Python botunun klasörünü yaz: veri-al \"C:\\...\\abd-borsa-botu\"")?)),
         Some("sinyal") => trader::sinyal(var("--kontrol")),
+        Some("haber") => {
+            haber::not_tut();
+            Ok(())
+        }
         Some("calistir") => trader::calistir(var("--emir"), var("--zorla")),
         Some("surekli") => trader::surekli(var("--emir")),
         _ => {
             println!("Komutlar:\n  veri-al <python klasörü>   veriyi ve modeli kopyala\n  sinyal                     bugünün seçimleri (hesaba bağlanmaz)\n  \
-                      calistir                   bir günlük çalışma, DENEME (emir yok)\n  calistir --emir            sanal hesaba emir gönder\n  \
+                      haber                      haberleri yapay zekâ ile oku (deneme, sadece not tutar)\n  calistir                   bir günlük çalışma, DENEME (emir yok)\n  calistir --emir            sanal hesaba emir gönder\n  \
                       surekli [--emir]           her işlem günü çalış");
             Ok(())
         }
